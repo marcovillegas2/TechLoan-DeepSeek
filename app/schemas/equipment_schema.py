@@ -1,17 +1,32 @@
-from pydantic import BaseModel, Field
 from datetime import datetime
-from typing import Optional
+from typing import Optional, Literal
+from pydantic import BaseModel, ConfigDict
+
 
 class EquipmentCreate(BaseModel):
-    name: str = Field(..., min_length=1, max_length=100, description="Nombre del equipo")
-    description: Optional[str] = Field(None, max_length=255, description="Descripción opcional")
-
-class EquipmentResponse(BaseModel):
-    id: int
+    code: str
     name: str
+    category: str
+    description: Optional[str] = None
+    status: Literal["DISPONIBLE", "PRESTADO"]
+
+
+class EquipmentUpdate(BaseModel):
+    code: Optional[str] = None
+    name: Optional[str] = None
+    category: Optional[str] = None
+    description: Optional[str] = None
+    status: Optional[Literal["DISPONIBLE", "PRESTADO"]] = None
+
+
+class EquipmentRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    code: str
+    name: str
+    category: str
     description: Optional[str]
     status: str
     created_at: datetime
-
-    class Config:
-        from_attributes = True
+    updated_at: Optional[datetime] = None

@@ -1,0 +1,163 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+body {
+    background: #FFFFFF;
+    color: #1F2937;
+}
+.topbar {
+    background: #1E3A8A;
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.topbar h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+.layout {
+    display: flex;
+    min-height: calc(100vh - 60px);
+}
+.sidebar {
+    width: 220px;
+    background: #F9FAFB;
+    border-right: 1px solid #D1D5DB;
+    padding: 1.5rem 1rem;
+    flex-shrink: 0;
+}
+.sidebar nav a {
+    display: block;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    color: #1F2937;
+    text-decoration: none;
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+}
+.sidebar nav a:hover {
+    background: #DBEAFE;
+}
+.sidebar nav a.active {
+    background: #1E3A8A;
+    color: white;
+}
+.content {
+    flex: 1;
+    padding: 2rem;
+    overflow-y: auto;
+}
+.content h2 {
+    color: #1E3A8A;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+.cards-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+.card {
+    background: #DBEAFE;
+    border-radius: 12px;
+    padding: 1.5rem;
+    flex: 1 1 200px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    text-align: center;
+    transition: transform 0.2s;
+}
+.card:hover {
+    transform: translateY(-2px);
+}
+.card-title {
+    font-size: 0.9rem;
+    color: #1E3A8A;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+.card-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1F2937;
+}
+.charts-row {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+.chart-container {
+    flex: 1 1 300px;
+    background: white;
+    border: 1px solid #D1D5DB;
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.chart-container h3 {
+    color: #1E3A8A;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+canvas {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+    display: block;
+}
+.overdue-section {
+    background: white;
+    border: 1px solid #D1D5DB;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.overdue-section h3 {
+    color: #1E3A8A;
+    margin-bottom: 1rem;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+thead {
+    background: #1E3A8A;
+    color: white;
+}
+th, td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+}
+tbody tr:nth-child(even) {
+    background: #F9FAFB;
+}
+.overdue-tag {
+    color: #DC2626;
+    font-weight: 600;
+}
+.empty-state {
+    text-align: center;
+    padding: 2rem;
+    color: #6B7280;
+    font-style: italic;
+    background: #F9FAFB;
+    border-radius: 12px;
+}
+.hidden {
+    display: none;
+}
+@media (max-width: 768px) {
+    .layout { flex-direction: column; }
+    .sidebar { width: 100%; border-right: none; border-bottom: 1px solid #D1D5DB; }
+    .charts-row { flex-direction: column; }
+}

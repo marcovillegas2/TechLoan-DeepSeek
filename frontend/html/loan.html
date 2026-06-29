@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechLoan - Préstamos</title>
+    <link rel="stylesheet" href="../css/loan.css">
+</head>
+<body>
+    <header class="topbar">
+        <h1>TechLoan</h1>
+    </header>
+    <div class="layout">
+        <aside class="sidebar">
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="equipment.html">Equipos</a>
+                <a href="loan.html" class="active">Préstamos</a>
+            </nav>
+        </aside>
+        <main class="content">
+            <h2>Gestión de Préstamos</h2>
+            <div class="main-panel">
+                <div class="form-panel">
+                    <h3>Registrar Préstamo</h3>
+                    <form id="loan-form">
+                        <fieldset>
+                            <legend>Datos del Solicitante</legend>
+                            <div class="form-group">
+                                <label for="borrower-dni">DNI</label>
+                                <input type="text" id="borrower-dni" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="borrower-fullname">Nombres completos</label>
+                                <input type="text" id="borrower-fullname" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="borrower-email">Correo electrónico</label>
+                                <input type="email" id="borrower-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="borrower-phone">Teléfono</label>
+                                <input type="text" id="borrower-phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="borrower-department">Área / Dependencia</label>
+                                <input type="text" id="borrower-department" required>
+                            </div>
+                        </fieldset>
+                        <fieldset>
+                            <legend>Datos del Préstamo</legend>
+                            <div class="form-group">
+                                <label for="equipment-select">Equipo</label>
+                                <select id="equipment-select" required>
+                                    <option value="">Seleccione un equipo disponible</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="loan-date">Fecha de préstamo</label>
+                                <input type="date" id="loan-date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="due-date">Fecha límite de devolución</label>
+                                <input type="date" id="due-date" required>
+                            </div>
+                        </fieldset>
+                        <div class="form-actions">
+                            <button type="submit" id="btn-submit">Registrar Préstamo</button>
+                            <button type="button" id="btn-clear">Limpiar</button>
+                            <button type="button" id="btn-cancel">Cancelar</button>
+                        </div>
+                    </form>
+                    <div id="form-message" class="message"></div>
+                </div>
+                <div class="table-panel">
+                    <h3>Listado de Préstamos</h3>
+                    <table id="loan-table">
+                        <thead>
+                            <tr>
+                                <th>Equipo</th>
+                                <th>Solicitante</th>
+                                <th>DNI</th>
+                                <th>Fecha Préstamo</th>
+                                <th>Fecha Límite</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="loan-tbody"></tbody>
+                    </table>
+                    <div id="no-loans" class="empty-state hidden">No hay préstamos registrados</div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="../js/loan.js"></script>
+</body>
+</html>

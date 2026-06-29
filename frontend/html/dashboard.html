@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechLoan - Dashboard</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+    <header class="topbar">
+        <h1>TechLoan</h1>
+    </header>
+    <div class="layout">
+        <aside class="sidebar">
+            <nav>
+                <a href="dashboard.html" class="active">Dashboard</a>
+                <a href="equipment.html">Equipos</a>
+                <a href="loan.html">Préstamos</a>
+            </nav>
+        </aside>
+        <main class="content">
+            <h2>Dashboard Administrativo</h2>
+            <section class="cards-row" id="summary-cards">
+                <!-- filled dynamically -->
+            </section>
+            <section class="charts-row">
+                <div class="chart-container">
+                    <h3>Equipos por estado</h3>
+                    <canvas id="equipmentChart" width="300" height="200"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Préstamos por estado</h3>
+                    <canvas id="loanStatusChart" width="300" height="200"></canvas>
+                </div>
+            </section>
+            <section class="overdue-section">
+                <h3>Usuarios con devolución vencida</h3>
+                <table id="overdue-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre completo</th>
+                            <th>DNI</th>
+                            <th>Equipo</th>
+                            <th>Fecha límite</th>
+                            <th>Días vencidos</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="overdue-tbody"></tbody>
+                </table>
+                <div id="no-overdue" class="empty-state hidden">No existen usuarios con devoluciones vencidas.</div>
+            </section>
+        </main>
+    </div>
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>

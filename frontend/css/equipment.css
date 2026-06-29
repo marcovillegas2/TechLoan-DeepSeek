@@ -1,0 +1,237 @@
+/* Common reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #FFFFFF;
+    color: #1F2937;
+    min-height: 100vh;
+}
+
+/* Top bar */
+.topbar {
+    background: #1E3A8A;
+    color: white;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+}
+.topbar h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+/* Layout */
+.layout {
+    display: flex;
+    min-height: calc(100vh - 60px);
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    background: #F9FAFB;
+    border-right: 1px solid #D1D5DB;
+    padding: 1.5rem 1rem;
+    flex-shrink: 0;
+}
+.sidebar nav a {
+    display: block;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    color: #1F2937;
+    text-decoration: none;
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+.sidebar nav a:hover {
+    background: #DBEAFE;
+}
+.sidebar nav a.active {
+    background: #1E3A8A;
+    color: white;
+}
+
+/* Main content */
+.content {
+    flex: 1;
+    padding: 2rem;
+    overflow-y: auto;
+}
+.content h2 {
+    color: #1E3A8A;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+/* Panel layout (two columns) */
+.main-panel {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+.form-panel {
+    flex: 1 1 350px;
+    background: #FFFFFF;
+    border: 1px solid #D1D5DB;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.table-panel {
+    flex: 2 1 600px;
+}
+
+/* Form */
+.form-group {
+    margin-bottom: 1rem;
+}
+.form-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+    color: #1F2937;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #D1D5DB;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    transition: border 0.2s;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #1E3A8A;
+    box-shadow: 0 0 0 3px rgba(30,58,138,0.1);
+}
+
+.form-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+button {
+    padding: 0.6rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, opacity 0.2s;
+}
+#btn-submit {
+    background: #1E3A8A;
+    color: white;
+}
+#btn-submit:hover {
+    background: #1e4299;
+}
+#btn-update {
+    background: #16A34A;
+    color: white;
+}
+#btn-cancel {
+    background: #9CA3AF;
+    color: white;
+}
+.hidden {
+    display: none !important;
+}
+
+.message {
+    margin-top: 1rem;
+    padding: 0.5rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+.message.success {
+    background: #DCFCE7;
+    color: #166534;
+}
+.message.error {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+thead {
+    background: #1E3A8A;
+    color: white;
+}
+th, td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+}
+tbody tr:nth-child(even) {
+    background: #F9FAFB;
+}
+td.status-badge {
+    font-weight: 600;
+}
+.status-disponible {
+    color: #16A34A;
+}
+.status-prestado {
+    color: #DC2626; /* red */
+}
+.action-links {
+    display: flex;
+    gap: 0.5rem;
+}
+.action-links a, .action-links button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #1E3A8A;
+    font-weight: 500;
+    padding: 0.25rem;
+}
+.action-links a:hover, .action-links button:hover {
+    text-decoration: underline;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 2rem;
+    color: #6B7280;
+    font-style: italic;
+    background: #F9FAFB;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.hidden {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .layout {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #D1D5DB;
+        padding: 1rem;
+    }
+    .main-panel {
+        flex-direction: column;
+    }
+}
